@@ -150,3 +150,21 @@ def test_argument_that_is_not_a_keyword_is_left_alone(translator):
 
 def test_absolute_path_containing_equals(translator):
     assert translator.translate_arg("/data/a=b.vic") == "/host/data/a=b.vic"
+
+
+def test_keyword_paths_after_list_separator_whitespace(translator):
+    arg = "INP=(/data/left.vic,  /data/right image.vic, out.vic)"
+    assert translator.translate_arg(arg) == (
+        "INP=(/host/data/left.vic,  /host/data/right image.vic, out.vic)"
+    )
+    assert translator.translate_arg("SIZE=(1, 1, 512, 512)") == "SIZE=(1, 1, 512, 512)"
+
+
+def test_quoted_comment_with_path_like_text(translator):
+    arg = 'COMMENT=("Raw data, /archive/pass 1")'
+    assert translator.translate_arg(arg) == arg
+
+
+def test_path_after_quoted_list_item(translator):
+    arg = 'INP=("left, /archive/a.vic", /data/b.vic)'
+    assert translator.translate_arg(arg) == 'INP=("left, /archive/a.vic", /host/data/b.vic)'

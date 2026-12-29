@@ -314,8 +314,11 @@ The same directory can be set once per machine or per project with the
 - **Other absolute paths** are prefixed with `/host` (the host root filesystem is
   mounted read-only at `/host` inside the container).
 - **`keyword=value` arguments** have their value translated, including
-  parenthesized lists: `INP=(/data/a.vic,/data/b.vic)`. Values that are not
-  absolute paths (`SIZE=(1,1,500,500)`) are left alone.
+  paths in parenthesized lists. You can include spaces after commas. For
+  example, `"INP=(/data/a.vic, /data/b.vic)"` becomes
+  `"INP=(/host/data/a.vic, /host/data/b.vic)"`. The translator preserves the
+  spaces and leaves numeric lists such as `SIZE=(1,1,500,500)` unchanged.
+  Commas inside double quotes stay part of the quoted value.
 
 ## Where you can write
 
