@@ -158,3 +158,13 @@ def test_keyword_paths_after_list_separator_whitespace(translator):
         "INP=(/host/data/left.vic,  /host/data/right image.vic, out.vic)"
     )
     assert translator.translate_arg("SIZE=(1, 1, 512, 512)") == "SIZE=(1, 1, 512, 512)"
+
+
+def test_quoted_comment_with_path_like_text(translator):
+    arg = 'COMMENT=("Raw data, /archive/pass 1")'
+    assert translator.translate_arg(arg) == arg
+
+
+def test_path_after_quoted_list_item(translator):
+    arg = 'INP=("left, /archive/a.vic", /data/b.vic)'
+    assert translator.translate_arg(arg) == 'INP=("left, /archive/a.vic", /host/data/b.vic)'

@@ -318,6 +318,7 @@ The same directory can be set once per machine or per project with the
   example, `"INP=(/data/a.vic, /data/b.vic)"` becomes
   `"INP=(/host/data/a.vic, /host/data/b.vic)"`. The translator preserves the
   spaces and leaves numeric lists such as `SIZE=(1,1,500,500)` unchanged.
+  Commas inside double quotes stay part of the quoted value.
 
 ## Where you can write
 

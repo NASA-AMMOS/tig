@@ -26,6 +26,21 @@ def is_keyword(text: str) -> bool:
     )
 
 
+def _split_list(text: str) -> list[str]:
+    """Split a VICAR list at commas outside double-quoted values."""
+    items = []
+    start = 0
+    quoted = False
+    for index, char in enumerate(text):
+        if char == '"':
+            quoted = not quoted
+        elif char == "," and not quoted:
+            items.append(text[start:index])
+            start = index + 1
+    items.append(text[start:])
+    return items
+
+
 class PathTranslator:
     """Translates host paths to container paths.
 
@@ -96,7 +111,7 @@ class PathTranslator:
     def _translate_value(self, value: str) -> str:
         """Translate the value side of a ``keyword=value`` argument."""
         if value.startswith("(") and value.endswith(")"):
-            items = value[1:-1].split(",")
+            items = _split_list(value[1:-1])
 
             def translate_item(item: str) -> str:
                 path = item.lstrip()
