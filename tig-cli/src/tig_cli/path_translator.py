@@ -97,7 +97,12 @@ class PathTranslator:
         """Translate the value side of a ``keyword=value`` argument."""
         if value.startswith("(") and value.endswith(")"):
             items = value[1:-1].split(",")
-            return "(" + ",".join(self.translate(item) for item in items) + ")"
+
+            def translate_item(item: str) -> str:
+                path = item.lstrip()
+                return item[:len(item) - len(path)] + self.translate(path)
+
+            return "(" + ",".join(translate_item(item) for item in items) + ")"
 
         return self.translate(value)
 
